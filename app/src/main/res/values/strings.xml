@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Vio-CW</string>
+    <string name="selected_image">Selected image</string>
+    <string name="select_image">Select Image</string>
+    <string name="analyze">Analyze</string>
+    <string name="result_placeholder">Prediction result will appear here.</string>
+    <string name="clear_history">Clear History</string>
+
+    <!-- Escalation server config: override these in build configs or prod/res values -->
+    <string name="escalation_server_url">http://100.116.202.99:8000</string>
+    <string name="escalation_api_key">secret123</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="teal_700">#80CBC4</color>
+    <color name="teal_500">#4DB6AC</color>
+    <color name="teal_200">#B2DFDB</color>
+</resources>

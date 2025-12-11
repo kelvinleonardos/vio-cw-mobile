@@ -1,0 +1,58 @@
+plugins {
+    alias(libs.plugins.android.application)
+}
+
+android {
+    namespace 'com.kelvin.vio_cw' // Sesuaikan dengan namespace Anda
+    compileSdk 36 // Perbarui format
+
+    defaultConfig {
+        applicationId "com.kelvin.vio_cw" // Sesuaikan dengan applicationId Anda
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    // Generate per-ABI split APKs to reduce APK size for device installs
+    splits {
+        abi {
+            enable true
+            reset()
+            include 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'
+            universalApk false
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+}
+
+dependencies {
+    implementation libs.appcompat
+    implementation libs.material
+    implementation libs.activity
+    implementation libs.constraintlayout
+    testImplementation libs.junit
+    androidTestImplementation libs.ext.junit
+    androidTestImplementation libs.espresso.core
+
+    implementation 'org.tensorflow:tensorflow-lite:2.17.0'
+    implementation "androidx.room:room-runtime:2.6.1"
+    annotationProcessor "androidx.room:room-compiler:2.6.1"
+
+    // OkHttp for server escalation
+    implementation 'com.squareup.okhttp3:okhttp:4.11.0'
+    // Logging interceptor for debugging network calls
+    implementation 'com.squareup.okhttp3:logging-interceptor:4.11.0'
+}
